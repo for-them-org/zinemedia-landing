@@ -186,6 +186,14 @@
         .upsell .kicker { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--orange); margin-bottom: 0.6rem; }
         .upsell h3 { font-family: 'Anton', sans-serif; font-size: clamp(1.2rem, 4.6vw, 1.55rem); line-height: 1.05; text-transform: uppercase; margin-bottom: 0.8rem; text-wrap: balance; }
         .upsell p { font-size: 0.88rem; line-height: 1.55; color: var(--muted); margin-bottom: 1.2rem; }
+        .upsell .stack { display: flex; justify-content: center; align-items: flex-end; margin: 0.4rem 0 1.1rem; padding: 0.6rem 0 0; }
+        .upsell .stack figure { margin: 0 -0.55rem; position: relative; }
+        .upsell .stack figure:nth-child(1) { transform: rotate(-6deg) translateY(4px); z-index: 1; }
+        .upsell .stack figure:nth-child(2) { transform: rotate(-2deg) translateY(-2px); z-index: 2; }
+        .upsell .stack figure:nth-child(3) { transform: rotate(4deg) translateY(2px); z-index: 3; margin-left: 0.2rem; }
+        .upsell .stack img { height: 108px; width: auto; display: block; box-shadow: 0 6px 10px rgba(0,0,0,0.25); }
+        .upsell .stack figure.is-yours img { height: 118px; outline: 2px solid var(--ink); }
+        .upsell .stack .yours-chip { position: absolute; top: -0.55rem; left: 50%; transform: translateX(-50%) rotate(-3deg); background: var(--orange); color: #fff; font-family: 'Roboto Mono', monospace; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.2rem 0.55rem; border: 2px solid var(--ink); border-radius: 4px; white-space: nowrap; z-index: 2; }
         .upsell .upsell-cta { display: block; text-align: center; background: var(--ink); color: white; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.85rem 1.2rem; border-radius: 999px; text-decoration: none; margin-bottom: 0.9rem; }
         .upsell .upsell-cta:hover { background: var(--orange); }
         .upsell .upsell-no { display: block; text-align: center; font-size: 0.78rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
@@ -583,10 +591,15 @@
 <div class="upsell-overlay" id="upsell-annual" role="dialog" aria-modal="true" aria-labelledby="upsell-annual-title">
     <div class="upsell">
         <button class="upsell-close" type="button" aria-label="Close">×</button>
-        <p class="kicker">Complete the collection</p>
-        <h3 id="upsell-annual-title">Every issue we've ever printed, in one box.</h3>
-        <p>Add Issues #00, #01 and #02 — the full Autostraddle print run — to ship alongside your FREE Issue #03. One box, zero gaps on the shelf.</p>
-        <a class="upsell-cta" href="#" data-cta="upsell-to-bundle" data-plan="annualbundle" data-upsell-continue="1">Add all three +$63 →</a>
+        <p class="kicker">Start at the beginning</p>
+        <h3 id="upsell-annual-title">The first two issues, in the same box.</h3>
+        <div class="stack" aria-hidden="true">
+            <figure><img src="/popup-covers/issue-00-cover-360.webp" alt="" loading="lazy"></figure>
+            <figure><img src="/popup-covers/issue-01-cover-360.webp" alt="" loading="lazy"></figure>
+            <figure class="is-yours"><span class="yours-chip">Yours, free</span><img src="/popup-covers/issue-03-cover-360.webp" alt="" loading="lazy"></figure>
+        </div>
+        <p>Add Issues #00 and #01 to ship alongside your FREE Issue #03, all in one box.</p>
+        <a class="upsell-cta" href="#" data-cta="upsell-to-bundle" data-plan="annualbundle" data-upsell-continue="1">Add both +$42 →</a>
         <a class="upsell-no" href="#" data-cta="upsell-annual-continue" data-plan="annual" data-upsell-continue="1">Just Issue #03 for now</a>
     </div>
 </div>
@@ -634,8 +647,7 @@
                 'items[1][id]=56688275914918', 'items[1][quantity]=1',
                 'items[2][id]=58031000289446', 'items[2][quantity]=1',
                 'items[3][id]=46416228581542', 'items[3][quantity]=1',
-                'items[4][id]=46548050673830', 'items[4][quantity]=1',
-                'items[5][id]=56214999859366', 'items[5][quantity]=1'
+                'items[4][id]=46548050673830', 'items[4][quantity]=1'
             ]
         };
 
@@ -657,7 +669,7 @@
             const loc = this.getAttribute('data-cta');
             const plan = this.getAttribute('data-plan');
             const stamp = this.dataset.utmContent || loc;
-            const value = plan === 'quarterly' ? 28 : plan === 'oneoff' ? 30 : plan === 'annualbundle' ? 161 : 98;
+            const value = plan === 'quarterly' ? 28 : plan === 'oneoff' ? 30 : plan === 'annualbundle' ? 140 : 98;
 
             if (typeof posthog !== 'undefined') {
                 posthog.capture('issue03_cta_clicked', { position: loc, plan: plan, page: 'issue03_launch', value: value, utm_content: stamp });
@@ -678,7 +690,7 @@
                     : plan === 'quarterly'
                         ? ['44792925257894', '56688275914918']
                         : plan === 'annualbundle'
-                            ? ['44792925257894', '56688275914918', '58031000289446', '46416228581542', '46548050673830', '56214999859366']
+                            ? ['44792925257894', '56688275914918', '58031000289446', '46416228581542', '46548050673830']
                             : ['44792925257894', '56688275914918', '58031000289446'];
                 fbq('track', 'AddToCart', {
                     content_ids: contentIds,
@@ -702,7 +714,7 @@
                         : plan === 'quarterly'
                             ? ['AF+ All-Access Quarterly', 'Autostraddle Print Issue #03']
                             : plan === 'annualbundle'
-                                ? ['AF+ All-Access Annual', 'Autostraddle Print Issue #03', 'Very Gay Sticker Pack', 'Autostraddle Print Issue #00', 'Autostraddle Print Issue #01', 'Autostraddle Print Issue #02']
+                                ? ['AF+ All-Access Annual', 'Autostraddle Print Issue #03', 'Very Gay Sticker Pack', 'Autostraddle Print Issue #00', 'Autostraddle Print Issue #01']
                                 : ['AF+ All-Access Annual', 'Autostraddle Print Issue #03', 'Very Gay Sticker Pack'],
                     Categories: ['Magazine Subscription'],
                     CheckoutURL: this.href,
